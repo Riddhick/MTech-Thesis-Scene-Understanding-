@@ -1,0 +1,127 @@
+\chaptermark{}
+\vspace{2cm}
+\ifpdf
+    \graphicspath{{Chapter3/Chapter3Figs/PNG/}{Chapter3/Chapter3Figs/PDF/}{Chapter3/Chapter3Figs/}}
+\else
+    \graphicspath{{Chapter3/Chapter3Figs/EPS/}{Chapter3/Chapter2Figs/}}
+\fi
+
+\section{Results}\label{Results}
+
+
+\begin{figure}[h]
+    \centering
+
+    % Row 1
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/output1.png}
+        \caption{1 people, 2 cars, 1 van, 4 trucks, 1 tricycle}
+        \label{fig:image1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/output2.png}
+        \caption{2 pedestrians, 1 truck}
+        \label{fig:image2}
+    \end{subfigure}
+
+    % Row 2
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[height=4.4cm,width=\linewidth]{Figures/output3.png}
+        \caption{7 pedestrians, 1 car, 1 van, 1 motor}
+        \label{fig:image3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/output4.png}
+        \caption{3 peoples, 1 bicycle, 2 cars, 2 vans, 3 motors}
+        \label{fig:image4}
+    \end{subfigure}
+
+    \caption{Object Detection Results}
+    \label{fig:object_detection}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.90\linewidth]{Figures/distance.png}
+    \caption{Distance Visualization}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.90\linewidth]{Figures/angle.png}
+    \caption{Angle Visualization}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+
+    % Row 1
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/graph1.png}
+        \caption{}
+        \label{fig:image1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/graph2.png}
+        \caption{}
+        \label{fig:image2}
+    \end{subfigure}
+
+    % Row 2
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/graph3.png}
+        \caption{}
+        \label{fig:image3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/graph4.png}
+        \caption{}
+        \label{fig:image4}
+    \end{subfigure}
+
+    \caption{Scene Graph Visualization}
+    \label{fig:Scene Graph Visualization}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|m{4cm}|m{10cm}|}
+\hline
+\textbf{Input Image} & \textbf{Generated Description} \\
+\hline
+
+\raisebox{-0.5\height}{\includegraphics[width=3.2cm]{Figures/image1.jpg}} &
+This image depicts a scene with two pedestrians and a truck. The first pedestrian is positioned toward the upper left, while the second pedestrian is located further down and slightly to the left, appearing almost directly below the first. The truck is situated far to the right of both pedestrians, closer to the top edge of the image. The two pedestrians are relatively close to each other, with the second pedestrian almost directly beneath the first, while the truck is much farther away to the right, forming a clear spatial separation between the pedestrians and the vehicle. The relative angles indicate that both pedestrians would need to look sharply to their right to see the truck.
+ \\[12pt]
+\hline
+
+\raisebox{-0.5\height}{\includegraphics[width=3.2cm]{Figures/image2.jpg}} &
+This image captures a busy traffic scene featuring four cars, a truck, and two pedestrians. On the left side, a car (car 4) is positioned somewhat isolated, while two other cars (car 2 and car 3) are located toward the upper center and upper right, respectively, with car 3 being closer to car 1, which sits in the middle of the image. The truck is situated below car 1 and car 2, closer to the bottom center, indicating it is farther down the scene. The two pedestrians are positioned very close to each other at the far right edge near the top, almost at the corner of the image. The spatial arrangement suggests that car 1 and car 2 are relatively close, with car 3 slightly to the right of car 1, while car 4 is much farther to the left. The truck is notably distant from the pedestrians, who are almost side by side, and all vehicles are oriented in a way that suggests movement along a road, with the pedestrians possibly standing on a sidewalk or crossing area.
+ \\[12pt]
+\hline
+
+
+\end{tabular}
+\caption{LLM based description generation for images}
+\end{table}
+\clearpage
+The following are, some of the descriptions generated for videos using spatio-temporal JSON and Mistral-instruct : \\
+i. This 7.5-second video captures a dynamic urban intersection from a high vantage point, featuring multiple vehicles moving through the frame. At the very start, a car (car 1) quickly enters from the top and exits toward the bottom in just a third of a second. Almost immediately, three cars (car 3, car 4, and car 5) appear from different edges—one moving left, another right, and the third also right—each following distinct trajectories and speeds, with car 4 accelerating rapidly toward the bottom right. Meanwhile, car 6 and car 9 move slowly downward, barely changing position, while car 7 enters from the right and moves leftward at a moderate pace. Around the 2-second mark, a truck (truck 1) appears near the right edge but remains almost stationary until the video ends. The scene is characterized by a mix of fast and slow movements, with cars crossing paths and changing directions, illustrating the complexity and flow of traffic at this location.
+
+ii. This 9.17-second video clip captures a bustling street scene from an elevated perspective, teeming with a variety of vehicles and pedestrians all moving simultaneously within the first two-thirds of a second. At the outset, several cars, vans, a truck, and even a tricycle and bicycle enter the frame from different directions: one car (car 3) swiftly crosses from right to left at high speed, while another (car 1) moves upward and a truck (truck 1) ascends more slowly. Pedestrians and groups of people are scattered throughout, some walking left or down, with one group (people 1) moving rapidly downward, possibly crossing the street. A motorbike (motor 1) accelerates downward, and a bicycle (bicycle 1) travels upward, adding to the scene’s dynamism. Meanwhile, a few vehicles—such as car 7, car 8, van 3, and tricycle 2—remain almost stationary, suggesting either parked positions or minimal movement. The scene is a snapshot of urban life, with diverse movement patterns and interactions among cars, pedestrians, and two-wheelers, all contributing to the lively atmosphere of a busy intersection.
+
+\section{Conclusion}\label{Conclusion}
+In this thesis we worked on creating a framework for advance visual perception using scene understanding, specifically targeted towards images and videos from aerial viewpoint using drones and UAVs. We addressed the problems in which the traditional computer vision methods struggles, such as, varying altitude, orientation changes, small object size etc. To overcome these problems we combined multiple approaches like object detection using modified YOLOv11, tracking, spatio-temporal feature extraction, scene-graph generation and finally description generation using LLMs. We also had to consider the performance of our methodology in real-time and low-resource platforms. Our improved architecture of YOLO helped the model to detect small scale objects efficiently, also we have managed to retain contextual information using attention mechanism while keeping the computational cost similar to the original YOLOv11. While integration of spatial and temporal information makes it easier to perform advance reasoning using LLMs. \\
+There are still scope for improvements in the proposed methodology. The custom detection model can be significantly optimized more by swapping the C3k2 blocks with A2C2f in the detection head. The tracker can be modified to be more stable in re-identification of objects using embedding based tracking. Additional action recognition modules can be combined with the spatio-temporal information. The description generation module can be optimized using more structured JSON and prompt engineering. The future work also includes separate reasoning and visualization modules.

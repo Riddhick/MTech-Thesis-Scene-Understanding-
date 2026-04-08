@@ -1,0 +1,100 @@
+\addcontentsline{toc}{chapter}{Nomenclature}
+%\documentstyle[12pt,a4wide]{article}
+%\renewcommand{\baselinestretch}{1.5}
+%\textheight=9.0in
+%\textwidth=6.5in
+%\newcommand{\plbox}{\parbox[t]{0.3in}}
+%\newcommand{\pibox}{\parbox[t]{2in}}
+%\begin{document}
+\begin{center}
+{\bf N O M E N C L A T U R E}
+\end{center}
+\vspace*{0.25in}
+
+%\section*{Nomenclature}\label{S:Nomenclature}
+\begin{multicols}{2}
+\begin{nomenclature}
+\entry{$\overline{a},\overline{b}$}{Concentrations of the chemical species A and B}
+ \entry{$a_{0}$}{Positive constant}
+ \entry{$A,B$}{Chemical species}
+ \entry{b} {Empirical constant or Forchheimer constant}
+ \entry{$Bi$}{Biot number}
+ \entry{$\mathcal{B}$}{Buoyancy ratio}
+ \entry{$C$}{Concentration}
+ \entry{$C_w$}{Wall concentration}
+ \entry{$C_\infty$}{Ambient concentration}
+ \entry{$C_p$}{Specific heat capacity}
+ \entry{$D$}{Solutal diffusivity}
+ \entry{$D_{A},D_{B}$}{Diffusion coefficients}
+ \entry{Da}{Darcy number}
+ \entry{$f$}{Reduced stream function}
+ \entry{$f_w$}{Suction/Injection parameter}
+ \entry{$g^*$}{Gravitational acceleration}
+ \entry{$g$}{Dimensionless microrotation}
+ \entry{$Gr$}{Thermal Grashof number}
+ %\entry{$Gc$}{Solutal Grashof number}
+ \entry{$h_f$}{Convective heat transfer coefficient}
+ \entry{$h,h_{1}$}{Reduced concentrations of the chemical species A
+and B}
+ \entry{$j$}{Micro-inertia density}
+ \entry{$\mathcal{J}$}{Dimensionless micro-inertia density}
+ \entry{$k$}{Thermal conductivity}
+ \entry{$k_{c},k_{s}$}{rate constants}
+ \entry{$K$}{Measures the strength of the homogeneous reaction}
+ \entry{$K_{s}$}{Measures the strength of the heterogeneous
+(surface) reaction}
+\entry{$k^*$}{Mean absorption coefficient}
+ \entry{$L$}{Characteristic length}
+ \entry{$M_w$}{Dimensionless wall couple stress}
+ \entry{$m_w$}{Wall couple stress}
+ \entry{$Nu_{\overline{x}}$}{Local Nusselt number}
+ \entry{$n$}{Constant}
+ \entry{$Pr$}{Prandtl number}
+ \entry{$R$}{Radiation parameter}
+\entry{$Re_{\overline{x}}$}{Local Reynolds number}
+ \entry{$Re$}{Reynolds number}
+ \entry{$r$}{Radius of truncated cone}
+ \entry{$Sc$}{Schmidt number}
+ \entry{Sr}{Soret number}
+ \entry{$Sh_{\overline{x}}$}{Local Sherwood number}
+ \entry{$T$}{Temperature}
+ \entry{$T_f$}{Convective wall temperature}
+ \entry{$T_\infty$}{Ambient temperature}
+ \entry{$\overline{u},\,\overline{v}$}{Velocity components in $\overline{x}$ and $\overline{y}$ directions}
+ \entry{$\overline{u}_e$}{Free stream velocity}
+ \entry{$U_\infty$}{Reference velocity}
+ \entry{$x_0$}{Leading edge distance of a truncated cone}
+ \entry{$\overline{x},\,\overline{y}$}{Coordinates along and normal to the plate}
+\entry{$x,\,y$}{Dimensionless coordinates along and normal to the plate}
+\section*{Greek Symbols}
+ \entry{$\alpha$}{Thermal diffusivity}
+ \entry{$\alpha_1, \,\beta \, $}{}
+ \entry{$\beta_{1}, \beta_{2}$}{Coefficients of thermal expansion}
+ \entry{$\gamma$}{Spin-gradient viscosity}
+ \entry{$\delta$}{Ratio of diffusion coefficient}
+ \entry{$\epsilon$}{Porosity}
+ \entry{$\varepsilon$}{Viscous dissipation parameter}
+ \entry{$\eta$}{Similarity variable}
+ \entry{$\theta$}{Dimensionless temperature}
+ \entry{$\phi$}{Dimensionless concentration}
+ \entry{$\kappa$}{Vortex viscosity}
+ \entry{$\lambda$}{Mixed convection parameter}
+ \entry{$\mu$}{Dynamic viscosity}
+ \entry{$\nu$}{Kinematic viscosity}
+ \entry{$\xi$}{Streamwise coordinate}
+ \entry{$\rho$}{Density of the fluid}
+ \entry{$\sigma^*$}{Stefan-Boltzmann constant}
+ \entry{$\tau_w$}{Wall shear stress}
+ \entry{$\psi$}{Stream function}
+ \entry{$\overline{\omega}, \, \omega$}{Components of microrotation}
+\section*{Subscripts}
+ \entry{$w$}{Wall condition.}
+ \entry{$\infty$}{Ambient condition.}
+\section*{Superscript}
+ \entry{$\prime$}{Differentiation with respect to $\eta$.}
+\end{nomenclature}
+\end{multicols}
+
+
+
+

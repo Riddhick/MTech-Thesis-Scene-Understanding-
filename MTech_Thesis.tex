@@ -1,0 +1,139 @@
+\documentclass[12pt,ii]{report}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+%\usepackage{subfigure}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{ifpdf}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{nomencl}
+\usepackage{svg}
+\usepackage{etoolbox} % ensures safe macro expansion
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{booktabs}
+\usepackage{gensymb}
+\usepackage{subcaption}
+\usepackage{array}
+\setlength{\columnsep}{1cm}
+
+% Define IEEE-style nomenclature entry
+\newcommand{\nomenentry}[2]{%
+  \noindent\textbf{#1}\dotfill#2\par\vspace{4pt}%
+}
+%\usepackage[square, comma, sort&compress]{natbib}
+\usepackage{graphicx,type1cm,eso-pic,color}
+\usepackage{imakeidx}
+\newcommand{\etal}{\emph{et al.\ }}
+%\usepackage[]{hyperref}
+
+%\newcommand{\etal}{\emph{et al.\ }}
+
+\renewcommand{\thepage}{[\thepage]}
+
+\pagestyle{fancy}
+\lhead{\leftmark}
+\rhead{\thepage}
+\cfoot{}
+
+
+\usepackage{layout}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[chapter]
+
+
+
+\font\sbl=cmssbx10 scaled 1440
+\font\sb=cmssbx10 scaled 1200
+\setlength{\oddsidemargin}{0.00in}
+\setlength{\evensidemargin}{0.50in}
+\setlength{\topmargin}{-0.25in}
+\setlength{\textwidth}{6.5in}
+\setlength{\headwidth}{6.5in}
+\setlength{\textheight}{9in}
+\setlength{\parskip}{0.12in}
+\renewcommand{\baselinestretch}{1.32}
+
+
+\newbox\tempbox
+\newenvironment{mynomenclature}{
+   \newcommand\entry[2]{
+    \setbox\tempbox\hbox{\hspace{0.75in}}
+      \hangindent\wd\tempbox\noindent{\makebox[0.75in][l]{##1}}\ignorespaces##2\par}
+       }{\par\addvspace{12pt}}
+
+
+\makeindex   
+\begin{document}
+\pagenumbering{roman}
+\setcounter{page}{0}
+\onehalfspacing
+\include{Titlepage/titlepg}
+\doublespacing
+\newpage
+\include{Dedication/dedi}
+\include{Certificate/cert}
+\include{Certificate/cert2}
+\doublespacing
+\newpage
+\include{Declaration/Declaration}
+\onehalfspacing
+\newpage
+\include{Acknowledgement/ack}
+\onehalfspacing
+\newpage
+\include{Abstract/synp}
+%\newpage
+\singlespace
+\tableofcontents
+\onehalfspacing
+\clearpage  
+\newpage
+\include{Nomenclature/nomenclature}
+
+%\newpage
+%\listoffigures
+%\newpage
+%\listoftables
+
+\newpage
+\onehalfspacing
+\doublespacing
+
+\linespread{1.5}
+\selectfont
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+%\setcounter{chapter}{0}
+
+
+\chapter{Introduction and Literature Review}
+\include{I_LR/I_LR}
+
+\chapter{Methodology}
+\include{Chapter2/Chapter2}
+
+\chapter{Results and Conclusion}
+\include{Summary/Summary}
+\newpage
+\lhead{}
+\bibliographystyle{plain}
+\addcontentsline{toc}{chapter}{References}
+\bibliography{References/Thesis_Ref_Chvr}
+
+\printindex
+\end{document}
+
+
+
+
+

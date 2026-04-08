@@ -1,0 +1,86 @@
+\begin{thebibliography}{10}
+
+\bibitem{chen2023yolo}
+Chunling Chen, Ziyue Zheng, Tongyu Xu, Shuang Guo, Shuai Feng, Weixiang Yao, and Yubin Lan.
+\newblock {YOLO-Based UAV Technology: A Review of the Research and Its Applications}.
+\newblock {\em Drones}, 7(3):190, 2023.
+
+\bibitem{deruyver2009qualitative}
+Aline Deruyver and Yann Hod{\'e}.
+\newblock {Qualitative spatial relationships for image interpretation by using a conceptual graph}.
+\newblock {\em Image and Vision Computing}, 27(7):876--886, 2009.
+
+\bibitem{do2025ramots}
+Nhat-Tan Do, Nhi Ngoc-Yen Nguyen, Dieu-Phuong Nguyen, and Trong-Hop Do.
+\newblock {RAMOTS: A Real-Time System for Aerial Multi-Object Tracking based on Deep Learning and Big Data Technology}, 2025.
+
+\bibitem{han2022extracting}
+Shijing Han, Xiaorui Dong, Xiangyang Hao, and Shufeng Miao.
+\newblock {Extracting Objects' Spatial-Temporal Information Based on Surveillance Videos and the Digital Surface Model}.
+\newblock {\em ISPRS International Journal of Geo-Information}, 11(2):103, 2022.
+
+\bibitem{hu2025mafdet}
+Jie Hu, Ting Pang, Bo~Peng, Yongguo Shi, and Tianrui Li.
+\newblock {A small object detection model for drone images based on multi-attention fusion network}.
+\newblock {\em Image and Vision Computing}, 155:105436, 2025.
+
+\bibitem{hongsheng2024}
+Hongsheng Li, Guangming Zhu, Liang Zhang, Youliang Jiang, Yixuan Dang, Haoran Hou, Peiyi Shen, Xia Zhao, \{Syed Afaq Ali\} Shah, and Mohammed Bennamoun.
+\newblock Scene graph generation: A comprehensive survey.
+\newblock {\em Neurocomputing}, 566, January 2024.
+
+\bibitem{luo2021motreview}
+Wenhan Luo, Junliang Xing, Anton Milan, Xiaoqin Zhang, Wei Liu, and Tae-Kyun Kim.
+\newblock {Multiple object tracking: A literature review}.
+\newblock {\em Artificial Intelligence}, 293:103448, 2021.
+
+\bibitem{ramachandran2021review}
+Anitha Ramachandran and Arun~Kumar Sangaiah.
+\newblock {A review on object detection in unmanned aerial vehicle surveillance}.
+\newblock {\em International Journal of Cognitive Computing in Engineering}, 2:215--228, 2021.
+
+\bibitem{tsapatsoulis2007spatial}
+Nicolas Tsapatsoulis, Sergios Petridis, and Stavros~J. Perantonis.
+\newblock {On the use of spatial relations between objects for image classification}.
+\newblock In C.~Boukis, L.~Pnevmatikakis, and L.~Polymenakos, editors, {\em Artificial Intelligence and Innovations 2007: From Theory to Applications}, volume 247 of {\em IFIP International Federation for Information Processing}, pages 347--356. Springer Boston, 2007.
+
+\bibitem{yang2024hybriddetr}
+Mingji Yang, Rongyu Xu, Chunyu Yang, Haibin Wu, and Aili Wang.
+\newblock {Hybrid-DETR: A Differentiated Module-Based Model for Object Detection in Remote Sensing Images}.
+\newblock {\em Electronics}, 13(24):5014, 2024.
+
+\bibitem{yuan2024endtoend}
+Yubin Yuan, Yiquan Wu, Langyue Zhao, Yuqi Liu, and Yaxuan Pang.
+\newblock {End-to-end multiple object tracking in high-resolution optical sensors of drones with transformer models}.
+\newblock {\em Scientific Reports}, 14(1):25543, 2024.
+
+\bibitem{zhang2024rsdetr}
+Hao Zhang, Zheng Ma, and Xiang Li.
+\newblock {RS-DETR: An Improved Remote Sensing Object Detection Model Based on RT-DETR}.
+\newblock {\em Applied Sciences}, 14(22):10331, 2024.
+
+\bibitem{zhang2025spatialmind}
+Haoyu Zhang, Meng Liu, Zaijing Li, Haokun Wen, Weili Guan, Yaowei Wang, and Liqiang Nie.
+\newblock {Spatial Understanding from Videos: Structured Prompts Meet Simulation Data}, 2025.
+
+\bibitem{zhang2023improvedyolov5}
+Heng Zhang, Faming Shao, Xiaohui He, Zihan Zhang, Yonggen Cai, and Shaohua Bi.
+\newblock Research on object detection and recognition method for uav aerial images based on improved yolov5.
+\newblock {\em Drones}, 7(6), 2023.
+
+\bibitem{math10142525}
+Lizong Zhang, Haojun Yin, Bei Hui, Sijuan Liu, and Wei Zhang.
+\newblock Knowledge-based scene graph generation with visual contextual dependency.
+\newblock {\em Mathematics}, 10(14), 2022.
+
+\bibitem{zhou2022smallobject}
+Helu Zhou, Aitong Ma, Yifeng Niu, and Zhaowei Ma.
+\newblock Small-object detection for uav-based images using a distance metric method.
+\newblock {\em Drones}, 6(10), 2022.
+
+\bibitem{zhu2025}
+Xuhan Zhu, Yifei Xing, Ruiping Wang, Yaowei Wang, and Xiangyuan Lan.
+\newblock Generic scene graph generation model with hierarchical prompt learning.
+\newblock {\em Int. J. Comput. Vision}, 133(10):6813–6831, June 2025.
+
+\end{thebibliography}

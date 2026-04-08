@@ -1,0 +1,102 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Nomenclature}
+
+\fancyhf{}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{center}
+    {\bfseries\Large N O M E N C L A T U R E}
+\end{center}
+\vspace*{0.25in}
+
+\begin{multicols}{2}
+
+\nomenentry{UAV}{Unmanned Aerial Vehicle — aerial platform used for scene data acquisition.}
+\nomenentry{NLP}{Natural Language Processing — branch of AI dealing with human language understanding.}
+\nomenentry{CAMShift}{Continuously Adaptive Mean Shift — classical color-based tracking algorithm that adapts its window size.}
+\nomenentry{R-CNN}{Region-based Convolutional Neural Network — a two-stage detector that first proposes regions and then classifies them.}
+\nomenentry{Fast R-CNN}{Improved R-CNN variant with shared convolutional computation and ROI pooling.}
+\nomenentry{Faster R-CNN}{Two-stage detector with Region Proposal Network (RPN) for faster region generation.}
+\nomenentry{FPN}{Feature Pyramid Network — architecture that enhances detection of objects at multiple scales.}
+\nomenentry{SSD}{Single Shot Multibox Detector — one-stage detector that predicts bounding boxes and classes directly.}
+\nomenentry{YOLO}{You Only Look Once — one-stage object detection algorithm for real-time performance.}
+\nomenentry{YOLOv1/v2}{Early YOLO versions used for vehicle and pedestrian detection on UAV images.}
+\nomenentry{YOLOv3}{Improved YOLO version supporting multi-scale detection and better backbone (Darknet-53).}
+\nomenentry{YOLOv4}{Enhanced YOLO with CSPDarknet backbone, PANet, and improved small-object detection performance.}
+\nomenentry{Jetson TX-1 / TX-2}{Embedded NVIDIA GPU boards used for real-time, onboard deep learning inference.}
+\nomenentry{CSPDarknet53}{Cross Stage Partial Darknet-53 — backbone used in YOLOv4 and YOLOv5 for efficient gradient flow and feature reuse.}
+\nomenentry{DCSPDarknet53}{Dual Cross Stage Partial Darknet-53 — modified version of CSPDarknet53 designed to improve small-object detection in high-resolution UAV images.}
+\nomenentry{ADCSPDarknet53}{Asymmetric Dual Cross Stage Partial Darknet-53 — variant combining asymmetric cross-stage connections for better feature balance.}
+\nomenentry{mAP50:95}{Mean Average Precision measured across IoU thresholds from 0.5 to 0.95 in increments of 0.05.}
+\nomenentry{FPS}{Frames Per Second — rate of model inference, indicating real-time performance capability.}
+\nomenentry{Gabor Filter}{Directional filter used to capture edge and texture information in multiple orientations.}
+\nomenentry{BiFPN}{Bidirectional Feature Pyramid Network — feature fusion architecture that enhances multi-scale feature aggregation efficiency.}
+\nomenentry{CA}{Coordinate Attention - attention mechanism that encodes positional information into channel attention to preserve spatial context.}
+\nomenentry{Hybrid-DETR}{  Hybrid Detection Transformer — enhanced DETR variant combining CNN and Transformer components for remote sensing detection.}
+\nomenentry{RT-DETR}{Real-Time Detection Transformer — transformer-based detector optimized for fast inference.}
+\nomenentry{HybridNet}{Backbone combining multiple feature extraction modules (e.g., RCSPLEAN, HTCF) for hierarchical representation.}
+\nomenentry{RCSPLEAN}{Residual Cross Stage Partial with Efficient Layer Aggregation Network — module combining CSPNet, ELAN, and RepConv for shallow high-resolution feature extraction.}
+\nomenentry{ELAN}{Efficient Layer Aggregation Network — improves gradient propagation and reuse of intermediate features.}
+\nomenentry{RepConv}{Re-parameterized Convolution — technique allowing a multi-branch structure during training and a single convolution during inference for efficiency.}
+\nomenentry{HTCF}{  Heat Conduction Fusion — module integrating a heat conduction operator into CSP structure for enhancing global perception in deep layers.}
+\nomenentry{AIFI}{Attention-based Intrascale Feature Interaction — mechanism used in RT-DETR encoder to capture contextual relationships within same-scale features.}
+\nomenentry{EIFI}{Efficient Intrascale Feature Interaction — lightweight version of AIFI that improves speed while maintaining accuracy.}
+\nomenentry{Focaler-Shape-IoU Loss}{Modified IoU-based loss combining focal and shape penalties to enhance bounding box regression accuracy.}
+\nomenentry{RS-DETR}{Remote Sensing Detection Transformer — variant of RT-DETR adapted for aerial or satellite imagery with cascaded attention blocks.}
+\nomenentry{CGA}{Cascading Group Attention - hierarchical attention mechanism replacing standard multi-head self-attention for better context modeling in RS-DETR.}
+\nomenentry{EBiFPN}{Enhanced Bidirectional Feature Pyramid Network — improved BiFPN architecture providing richer cross-scale feature fusion.}
+\nomenentry{MAFDet}{Multi-Attention Fusion Detector — attention-based detection framework for aerial images that handles uneven object distribution and scale variation.}
+\nomenentry{MFNet}{Multi-Attention Focusing Network — subnetwork within MAFDet that isolates and crops regions containing dense small objects for separate processing.}
+\nomenentry{Swin Transformer}{Hierarchical transformer backbone using shifted window attention for global-local feature representation.}
+\nomenentry{FCOS}{Fully Convolutional One-Stage Object Detector — anchor-free detection framework predicting object centers and sizes directly from feature maps.}
+\nomenentry{NMS}{Non-Maximum Suppression — post-processing algorithm that removes redundant bounding boxes based on IoU overlap.}
+\nomenentry{DETR}{Detection Transformer — end-to-end transformer-based object detector replacing region proposal networks with self-attention.}
+\nomenentry{MOT}{Multi-Object Tracking — process of associating object detections across frames to maintain consistent identities.}
+\nomenentry{DBT}{Detection-Based Tracking — MOT approach that relies on detector outputs for target association.}
+\nomenentry{DFT}{Detection-Free Tracking — MOT approach initialized manually without dependence on detector accuracy.}
+\nomenentry{ETDMOT}{End-to-End Drone Multi-Object Tracking — transformer-based unified detection and tracking framework for UAV imagery.}
+\nomenentry{ResNet-50}{Residual Network-50 — convolutional backbone with 50 layers used for feature extraction.}
+\nomenentry{ODLTM}{Object Detection Label Assignment using Temporal Matching — label assignment strategy that leverages appearance, spatial, and Gaussian similarity during training.}
+\nomenentry{CF-SA}{Cross-Frame Self-Attention — attention mechanism modeling temporal dependencies across video frames.}
+\nomenentry{SAL}{Storage Attention Layer — long-term memory component in ETDMOT maintaining persistent embeddings for each object ID using exponential moving average updates.}
+\nomenentry{EMA}{Exponential Moving Average — running average method to stabilize updates to stored object embeddings.}
+\nomenentry{MOTA}{Multiple Object Tracking Accuracy — metric evaluating detection, false positives, and missed targets jointly.}
+\nomenentry{IDF1}{Identity F1 Score — metric measuring consistency of identity assignments in tracking.}
+\nomenentry{IDSW}{Identity Switches — number of times a tracked identity changes across frames.}
+\nomenentry{RAMOTS}{   Real-time Aerial Multi-Object Tracking System — distributed UAV tracking framework combining MOT with big-data cloud processing.}
+\nomenentry{Kafka}{Distributed streaming platform used for real-time data transmission between UAVs and processing servers.}
+\nomenentry{Spark}{Cluster-computing framework enabling distributed parallel processing of UAV video streams.}
+\nomenentry{BoT-SORT}{Batch One-Shot SORT — tracking algorithm combining motion and appearance cues for robust data association.}
+\nomenentry{ByteSort}{Lightweight tracking algorithm based on ByteTrack logic for fast association in MOT pipelines.}
+\nomenentry{SpatialMind}{Structured prompting framework enabling Vision-Language Models (VLMs) to perform spatial reasoning and 3D scene interpretation.}
+\nomenentry{ScanForgeQA}{Large-scale spatial question-answering dataset generated from simulated 3D scenes for VLM fine-tuning.}
+\nomenentry{VLM}{Vision-Language Model — deep learning model trained on joint visual and textual data for reasoning and question answering.}
+\nomenentry{Zhang Zhengyou Method}{   Widely used calibration method estimating camera intrinsic parameters using known planar patterns.}
+\nomenentry{EPNP}{   Efficient Perspective-n-Point algorithm — method estimating camera pose by matching 2D pixel coordinates to 3D world points.}
+\nomenentry{DSM}{Digital Surface Model — 3D representation of the Earth’s surface including terrain and built structures.}
+\nomenentry{Ray Intersection}{Geometric operation mapping 2D image coordinates to 3D world points by intersecting projection rays with DSM surfaces.}
+\nomenentry{DeepSORT}{Deep Association Metric-based Simple Online and Realtime Tracking — algorithm integrating motion and appearance features for multi-object tracking.}
+\nomenentry{SGG}{Scene Graph Generation  - Process of automatically converting visual inputs into structured graph representations encoding objects, attributes, and relations.}
+\nomenentry{GAT}{Graph Attention Network - Graph neural network variant using attention weights to dynamically aggregate information from neighboring nodes.}
+\nomenentry{GCN}{Graph Convolutional Network  - Neural network operating directly on graph-structured data to learn node and edge embeddings.}
+\nomenentry{Graph-RCNN}{Scene graph generation framework integrating object detection and relation reasoning using graph convolution.}
+\nomenentry{VTransE}{Visual Translation Embedding - Model mapping objects and relations into a common embedding space for relational reasoning via vector translation.}
+\nomenentry{KSGG}{Knowledge-based Scene Graph Generation  - SGG approach incorporating external semantic knowledge bases to improve relation prediction accuracy.}
+\nomenentry{KVCD}{Knowledge-based Visual Context Dependency  - Model combining visual context features with external knowledge graphs for dependency-aware relational reasoning.}
+\nomenentry{ConceptNet}{Common-sense knowledge base containing semantic relationships among words and phrases.}
+\nomenentry{GloVe}{Global Vectors for Word Representation — unsupervised word embedding method based on global word co-occurrence statistics.}
+\nomenentry{Word2Vec}{Neural word embedding model that captures semantic similarity between words through vector representations.}
+\nomenentry{BiLSTM}{Bidirectional Long Short-Term Memory — recurrent neural network architecture processing input sequences in both forward and backward directions.}
+\nomenentry{GRU}{Gated Recurrent Unit — simplified recurrent neural network for sequence modeling and context fusion.}
+\nomenentry{GSGG}{Generic Scene Graph Generation — hierarchical prompt learning-based SGG framework enabling efficient and zero-shot relational reasoning.}
+\nomenentry{Cosine Similarity}{Metric measuring angular similarity between two embedding vectors in a shared feature space.}
+\nomenentry{Zero-Shot Learning}{Learning paradigm enabling model to recognize unseen relations or classes without direct training examples.}
+
+\end{multicols}
+\clearpage
+\pagestyle{fancy}
+\lhead{\leftmark}
+\rhead{\thepage}
+\cfoot{}

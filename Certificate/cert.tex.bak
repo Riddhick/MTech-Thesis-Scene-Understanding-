@@ -1,0 +1,41 @@
+\addcontentsline{toc}{chapter}{Certificate}
+%\documentstyle[12pt]{article}
+%\textheight=9.0in
+%\textwidth=5.8in
+%%\parindent=9.0ex
+%\renewcommand{\baselinestretch}{1.32}
+%\pagestyle{empty}
+%\begin{document}
+\begin{center}
+{\bf C~E~R~T~I~F~I~C~A~T~E}
+\end{center}
+\vspace*{0.75in}
+
+\doublespacing
+
+This is to certify that the thesis entitled  ``{\bf ~Convection ~over ~an ~Inclined ~Wavy ~Surface ~in ~a ~Nanofluid ~Saturated ~Porous ~Medium}~'' submitted to National Institute of Technology Warangal, for the award of the degree of {\em \textbf{Doctor of Philosophy}}, is the bonafide research work done by {\bf Mrs. TEEGALA PRADEEPA} under my supervision.  The contents of this thesis have not been submitted elsewhere for the award of any degree.
+\\
+\\
+\\
+\\
+
+
+\singlespacing
+\begin{minipage}{0.5\textwidth}
+\vspace{3cm}
+.
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\begin{center}
+Dr. Ch. RamReddy\\
+Assistant Professor\\
+Department of Mathematics\\
+National Institute of Technology,\\
+Warangal, T.S., INDIA
+\end{center}
+
+
+\end{minipage}
+
+%\end{document}
+

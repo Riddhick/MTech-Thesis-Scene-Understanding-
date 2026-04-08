@@ -1,0 +1,33 @@
+\contentsline {chapter}{Dedication}{i}{Doc-Start}%
+\contentsline {chapter}{Certificate}{ii}{Doc-Start}%
+\contentsline {chapter}{Declaration}{iv}{Doc-Start}%
+\contentsline {chapter}{Acknowledgements}{v}{Doc-Start}%
+\contentsline {chapter}{Abstract}{vi}{Doc-Start}%
+\contentsline {paragraph}{}{vi}{section*.1}%
+\contentsline {chapter}{Nomenclature}{ix}{section*.3}%
+\contentsline {chapter}{\numberline {1}Introduction and Literature Review}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{2}{section.1.1}%
+\contentsline {paragraph}{}{2}{section*.4}%
+\contentsline {paragraph}{}{2}{section*.5}%
+\contentsline {paragraph}{}{3}{section*.6}%
+\contentsline {section}{\numberline {1.2}Literature Review}{3}{section.1.2}%
+\contentsline {paragraph}{}{4}{section*.7}%
+\contentsline {paragraph}{}{6}{section*.8}%
+\contentsline {paragraph}{}{8}{section*.9}%
+\contentsline {paragraph}{}{9}{section*.10}%
+\contentsline {paragraph}{}{11}{section*.11}%
+\contentsline {chapter}{\numberline {2}Methodology}{12}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Object Detection Module}{13}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Model Selection and Motivation}{13}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Model Modifications}{14}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Dataset and Preprocessing}{22}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Training and Evaluation}{22}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}Spatial \& Temporal Relationship Computation}{23}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Distance, Angle and Positional Relations}{23}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Temporal Relations For Video}{25}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Scene Graph \& Description Generation}{25}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Results and Conclusion}{26}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Results}{27}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Conclusion}{32}{section.3.2}%
+\contentsline {chapter}{References}{33}{section.3.2}%

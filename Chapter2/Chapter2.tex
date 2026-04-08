@@ -1,0 +1,382 @@
+\chaptermark{}
+\vspace{2cm}
+\ifpdf
+    \graphicspath{{Chapter2/Chapter2Figs/PNG/}{Chapter2/Chapter2Figs/PDF/}{Chapter2/Chapter2Figs/}}
+\else
+    \graphicspath{{Chapter2/Chapter2Figs/EPS/}{Chapter2/Chapter2Figs/}}
+\fi
+\section{Introduction}\label{Introduction}
+
+The proposed methodology aims to achieve comprehensive scene understanding from aerial images and videos using computer vision, geometric reasoning and language modeling. The workflow can be divided into multiple sub-categories like - i. Object Detection, ii. Object Tracking, iii. Spatial Relation Calculation, iv. Temporal Relation Calculation, v. Scene Graph Generation, vi. Description Generation.
+%\begin{figure}[H]
+    %\includesvg[width=0.50\textwidth]{Figures/3_1}
+    %\caption{Proposed methodology for comprehensive scene understanding from aerial images and videos, integrating perception, geometric \& temporal reasoning, and language-based description generation.}
+    %\label{fig:proposed_pipeline}
+%\end{figure}
+The above diagram shows how the images and videos are processed to generate descriptions. First object detection is performed on the given scene, videos are also fed through a tracking algorithm. Based on the detection and tracking result spatial and temporal relationships are extracted. Then, the scene graph is generated where the nodes are the objects and the edges represent their internal relationships. Finally these combined feature output are fed into a LLM to generate detailed description and reasoning.  
+\section{Object Detection Module}\label{Object Detection}
+Object detection is the first and most important part of the scene understanding, it is the foundational module for high-level visual understanding and contextual representation.
+%-----------------------------------------------
+% Explain the object detection component.
+% - Model selection (e.g., YOLOv11)
+% - Dataset and preprocessing
+% - Model architecture/modifications
+% - Training configuration and evaluation metrics
+%-----------------------------------------------
+
+\subsection{Model Selection and Motivation}\label{Model Selection}
+% Write about why this model is used for UAV imagery.
+ In recent studies, two categories of detectors are being widely adopted: CNN based YOLO and transformer based DETR models. The latest version of YOLO, YOLOv12 is a hybrid model using both CNN and area attention, whereas YOLOv11 is purely CNN based. YOLOv12's attention mechanism and RT-DETR's transformer based encoder-decoder architecture helps in global contextual feature extraction and extraction of long term contextual dependencies, but this comes with computational overhead. YOLOv11 balances the tradeoff between the speed and accuracy. It's optimized C3k2 backbone modules and lightweight spatial pyramid pooling(SPPF) enhance feature reuse and spatial context extraction while maintaining a low computational footprint. It uses PAN-FPN to integrate features extracted from different scales of backbone network. The adaptive feature weighting mechanism (ASF), dynamically learns the importance of different feature maps, which allows the network to focus on small-scale features on dense scenes. The spatial pyramid pooling module helps to aggregate global context using multiple receptive pooling kernels. Together, these modules make YOLOv11 a robust and lightweight detector that surpasses the accuracy of previous YOLO models while requiring less computational resources than latest YOLOv12 and DETR models. Thus we have chosen the YOLOv11 variant for our object detection module in scene understanding task. 
+
+\subsection{Model Modifications}\label{Model Modification}
+Though the standard YOLOv11 is an efficient detector, it still has some limitations, specifically while the aim is to run it on low resource aerial platforms and detect objects in aerial images and videos where the object sizes are very small. To overcome these problems few modifications are performed over the standard YOLO architecture. The standard convolutional blocks of YOLOv11 are replaced with depth-wise convolutions to reduce the computational requirements. Some of the C3k2 blocks are replaced with A2C2f blocks, these are attention-augmented convolutional modules, which improve contextual information and feature extraction. In the new architecture there are 4 heads in the detector to identify smaller objects better, while the standard YOLOv11 had only 3 heads. \\
+Depthwise convolution is a lightweight alternative of the standard convolution. It is designed to reduce the computation and parameters without effecting the representational power. The DWConv block is a combination of a depthwise convolution layer, a pointwise convolution (1x1 Conv), batch normalization and SiLU as activation function. If we assume the following conventions :
+$$\begin{aligned}
+K \times K &= \text{Filter Size} \\
+C_{in} &= \text{No. of input channels} \\
+C_{out} &= \text{No. of output channels} \\
+H &= \text{Height of the output} \\
+W &= \text{Width of the output}
+\end{aligned}$$
+For a normal convolution operation the cost and number of trainable parameters can be calculated as: 
+$$\begin{aligned}
+    Cost_{conv} &= H \times W \times C_{in} \times C_{out} \times K^{2}  \dots(i)\\
+    Param_{conv} &= (K^{2}\times C_{in} +1) \times C_{out} \dots (ii)
+\end{aligned}$$
+But in depth-wise convolution, each channel of the input has its own separate filter. The cost of convolution and number of trainable parameters for depthwise convolution can be derived as:
+$$\begin{aligned}
+    Cost_{depth} &= H \times W \times C_{in} \times K^{2} \\
+    Cost_{point} & = H \times W \times C_{out} \times C_{in}\\
+    Cost_{total} & = H \times W \times C_{in} \times K^{2} +  H \times W \times C_{out} \times C_{in} \\
+    &= H \times W \times C_{in}(K^2+C_{out}) \dots (iii) \\
+    Param_{depth} &= (K ^2 + 1) \times C_{in} \\
+    Param_{point} &= (C_{in} +1) \times C_{out} \\
+    Param_{total} &= (K ^2 + 1) \times C_{in}  + (C_{in} +1) \times C_{out} \\
+    &= C_{in}K^2+C_{in}+C_{in}C_{out}+C_{out} \dots(iv)
+\end{aligned}$$
+From the above equations we can calculate the reduction ratio as : 
+$$\begin{aligned}
+Reduction_{cost} &= \frac{H \times W \times C_{in}(K^2+C_{out})}{ H \times W \times C_{in} \times C_{out} \times K^{2}} \\
+&= \frac{K^2 + C_{out}}{C_{out} \times K^2} \\
+&= \frac{1}{C_{out}}+\frac{1}{K^2} \dots (v)\\
+Reduction_{param} &= \frac{(K ^2 + 1) \times C_{in}  + (C_{in} +1) \times C_{out}}{(K^{2}\times C_{in} +1) \times C_{out}} \dots (vi)
+\end{aligned}$$
+If we ignore the bias term in eq.(vi), the reduction rate for parameters is:
+$$\begin{aligned}
+    Reduction_{param} &\approx \frac{(K ^2  \times C_{in}  + C_{in}  \times C_{out}}{K^{2}\times C_{in}  \times C_{out}} \\
+    & \approx \frac{K^2+C_{out}}{K^2 \times C_{out}} \\
+    & \approx \frac{1}{C_{out}}+\frac{1}{K^2} \dots (vii) \\
+    \therefore Reduction_{cost} & \approx Reduction_{param} \approx \frac{1}{C_{out}}+\frac{1}{K^2} \dots (viii)
+\end{aligned}$$
+Now if the number of channels in output is 64 and filter size is 3, we get a reduction ratio of approximately 0.12, in other terms, if we use depthwise convolutions in place of normal convolutions, we will require almost 9 times less computational cost and parameters. 
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{cccccc}
+\toprule
+$K$ & $C$ & $R_C$ (MACs) & $R_P$ (params incl.\ bias) & Params (std) & Params (dw+pw) \\
+\midrule
+3 & 32  & 0.14236 & 0.14879 & 9,248    & 1,376  \\
+3 & 64  & 0.12674 & 0.12998 & 36,928   & 4,800  \\
+3 & 128 & 0.11892 & 0.12056 & 147,584  & 17,792 \\
+3 & 256 & 0.11502 & 0.11584 & 590,080  & 68,352 \\
+\midrule
+5 & 32  & 0.07125 & 0.07366 & 25,632   & 1,888  \\
+5 & 64  & 0.05563 & 0.05684 & 102,464  & 5,824  \\
+5 & 128 & 0.04781 & 0.04842 & 409,728  & 19,840 \\
+5 & 256 & 0.04391 & 0.04421 & 1,638,656& 72,448 \\
+\midrule
+7 & 32  & 0.05166 & 0.05290 & 50,208   & 2,656  \\
+7 & 64  & 0.03603 & 0.03666 & 200,768  & 7,360  \\
+7 & 128 & 0.02822 & 0.02853 & 802,944  & 22,912 \\
+7 & 256 & 0.02431 & 0.02447 & 3,211,520& 78,592 \\
+\bottomrule
+\end{tabular}
+\caption{Cost and parameter reduction: Depthwise separable vs standard convolution. Assumes $C_{in}=C_{out}=C$. Ratios $R_C$ (MACs) and $R_P$ (parameters, incl. biases) are shown.}
+\label{tab:dw_vs_conv}
+\end{table}
+%\begin{figure*}[ht]
+    %\centering
+   %\includesvg[width=0.95\textwidth]{Figures/backbone}
+    %\caption{Side-by-side comparison of the original YOLO backbone and the proposed modified backbone using Depthwise Separable Convolutions (DWConv) and A2C2f attention blocks. Replacing standard convolutions with DWConv reduces computation and parameters, while A2C2f enhances long-range feature interactions in P4 and P5 stages.}
+   % \label{fig:backbone_comparison}
+%\end{figure*}
+
+From the above table we can determine how replacing standard convolution blocks with depth-wise convolutions reduces the number of trainable parameters and computational cost from the standard YOLO model. This reduced computational cost gives us the room to use more costly attention based blocks later for better contextual feature extraction. \\
+We have used a hybrid combination of C3k2 and A2C2f blocks in our modified YOLO, the standard YOLO only uses the C3k2 blocks. The A2C2f block uses dual area attentions blocks that partition the feature maps into spatially distinct regions and perform attention within and across those regions. Thus, we get localized yet globally informed attention responses that capture fine grained contextual relationships. The outputs of the ABlocks are multiple transformed tensors, which are then fused together with C2f block. This fusion gives the model the ability to combine local convolution textures with region level contextual information. Though A2C2f increases the performance and gives better detection results for small objects, it also requires significantly higher computational resources. So, to keep the model light-weight yet more accurate we only replaced two C3k2 blocks with A2C2f blocks.    \\
+Let's assume the following : 
+$$\begin{aligned}
+    P_{conv}(C_{in}\xrightarrow{}C_{out},K) &= C_{in}.C_{out}.K^2+C_{out} \dots (ix) \\
+    C_{conv}(C_{in}\xrightarrow{}C_{out},K,H,W) &=2.H.W.C_{in}.C_{out}.K^2 \dots (x)\\
+    m &= \text{ModuleList} \\
+    n &= \text{number of Bottleneck blocks placed inside the C2f} \\
+    e &= \text{expansion ratio}
+\end{aligned}
+$$
+Here $ P_{conv}(C_{in}\xrightarrow{}C_{out},K)$ is the number of parameters and $ C_{conv}(C_{in}\xrightarrow{}C_{out},K,H,W)$ is the cost for a single convolution operation  with filter size ($K \times K$). The parameters and cost for C2f blocks can be calculated as followed: 
+$$\begin{aligned}
+    cv1 &= Conv(c1 \xrightarrow{} 2c,  1 \times 1) \\
+    cv2 &= Conv((2+n)c \xrightarrow{} C_{out},  1 \times 1) \\
+    P_{cv1} &=  P_{conv}(c1 \xrightarrow{} 2c,  1) \dots (xi) \\
+    C_{cv1} &= C_{conv}(c1 \xrightarrow{} 2c,1,H,W)  \dots (xii)\\
+    P_{cv2} &=  P_{conv}((2+n)c \xrightarrow{} C_{out},  1) \dots (xiii)\\
+    C_{cv2} &= C_{conv}((2+n)c \xrightarrow{} C_{out},1,H,W) \dots (xiv) \\
+\end{aligned}
+$$
+The module list $m$ contains $n$ Bottleneck blocks and each bottle-neck has 2 spatial convolutions with kernels $k1$, $k2$. Thus,
+$$\begin{aligned}
+    P_{bottleneck}&= P_{conv}(c \xrightarrow{} c,  k1)+P_{conv}(c \xrightarrow{} c,  k2) \dots (xv) \\
+    C_{bottleneck}&= C_{conv}(c \xrightarrow{} c,k1,H,W) + C_{conv}(c \xrightarrow{} c,k2,H,W) \dots(xvi) \\
+\end{aligned}
+$$
+So, the total parameter count and cost of C2f block is : 
+$$\begin{aligned}
+    P_{C2f} &= P_{cv1}+P_{cv2} +n.P_{bottleneck} \dots (xvii) \\
+    C_{C2f} &= C_{cv1} + C_{cv2} +n.C_{bottleneck} \dots (xviii) \\
+\end{aligned}
+$$
+Now, the C3k2 block inherits the C2f block where the module list is replaced by C2k module,and a C2k module contains two convolutions. The parameter count and cost of C3k2 block is :
+$$\begin{aligned}
+    P_{C3k2} & = P_{cv1}+P_{cv2} +n.(P_{conv}(c \xrightarrow{} c,  K)+P_{conv}(c \xrightarrow{} c,  K)) \dots (xix)\\
+    C_{C3k2} &=  C_{cv1} + C_{cv2} +n.(C_{conv}(c \xrightarrow{} c,K,H,W)+C_{conv}(c \xrightarrow{} c,K,H,W)) \dots (xx) \\
+\end{aligned}
+$$
+The A2C2f block has two convolution operations, one reduces the input channels to a hidden dimension using an expansion ratio $e$, such that, $C_{hidden}=e.C_{in}$. And the second convolution operation merges concatenated features from all processing stages back to output dimension. It also has dual ABlocks for hierarchical attention processing. These blocks are combination of area-attention followed by MLP. We can calculate the cost and parameters for the A2C2f as followed: 
+$$\begin{aligned}
+   cv1 &= Conv(c1 \xrightarrow{} c,  1 \times 1) \\
+    cv2 &= Conv((1+n)c \xrightarrow{} C_{out},  1 \times 1) \\
+    P_{cv1}^{A2} &=  P_{conv}(c1 \xrightarrow{} c,  1) \dots (xxi) \\
+    C_{cv1}^{A2} &= C_{conv}(c1 \xrightarrow{} c,1,H,W)  \dots (xxii)\\
+    P_{cv2}^{A2} &=  P_{conv}((1+n)c \xrightarrow{} C_{out},  1) \dots (xxiii)\\
+    C_{cv2}^{A2} &= C_{conv}((1+n)c \xrightarrow{} C_{out},1,H,W) \dots (xxiv) \\    
+\end{aligned}
+$$
+The module-list in A2C2f blocks contains two ABlocks and there are $n$ such modules. So the for the module-list : 
+$$\begin{aligned}
+    P_{m}^{A2} &= n.2.P_{ABlock} \dots (xxv) \\
+    C_{m}^{A2} &= n.2.C_{ABlock} \dots (xxvi) \\
+\end{aligned}
+$$
+The ABlock contains area attention, thus it has 3 convolution operations for Q, K and V. The attention is then followed by a projection convolution and 2 fully connected linear layers with expansion ratio $m$. We also assume the feature map is grouped in $R$ regions. The parameters and cost for a single ABlock can be derived as : 
+$$\begin{aligned}
+    P_{ABlock} &= 3.P_{conv}(c \xrightarrow{} r,1)+P_{conv}(r \xrightarrow{} c,1)+P_{MLP} \dots (xxvii)\\ 
+    P_{MLP} &= r.(r.m)+(r.m)+(r.m).r+r \\
+    &= 2r^2m+rm+r \dots(xxviii)\\
+    C_{ABlock} &= 3.C_{conv}(c \xrightarrow{} r,1 , H,W) + C_{conv}(r \xrightarrow{} c,1 , H,W) + C_{attn}+C_{MLP} \\
+    &= 3.2H\times W \times c \times r +2 H \times W \times r \times c+C_{attn} + C_{MLP} \dots (xxix)\\ 
+    C_{attn} &= 2H WRr + 2HWRr \\
+    &= 4HWRr \dots (xxx) \\
+    C_{MLP} &= (2r.(r.m)+2(r.m).r)\times H \times W \\
+    &= 4r^2m \times H \times W \dots (xxxi) \\
+    P_{ABlock} &= 3.P_{conv}(c \xrightarrow{} r,1)+P_{conv}(r \xrightarrow{} c,1)+2r^2m+rm+r  \dots (xxxii)\\
+    C_{ABlock} &= 8HWcr+4HWRr+4r^2mHW \dots (xxxiii) \\
+\end{aligned}
+$$
+Now combining the above equations we get the number of parameters and computation cost for A2C2f block as : 
+$$\begin{aligned}
+    P_{A2C2f} &= P_{cv1}^{A2}+P_{cv2}^{A2} + n.2.P_{ABlock} \dots (xxxiv)\\
+    C_{A2C2f } &=  C_{cv1}^{A2}+ C_{cv2}^{A2} +n.2.C_{ABlock} \dots (xxxv)\\
+\end{aligned}
+$$
+The standard YOLOv11 has 4 C3k2 blocks, but in our modified version we have 2 C3k2 blocks and 2 A2C2f blocks. Now assuming the parameters $C_{in}=C_{out}=512$, $H=W=32$, $e=0.5$, $n=1$, $c=512 \times e=256$ $K=2$ for C3k2 block, $r=c/32=256/32=8$, and mlp ratio $m=2$ with $R=1$ in A2C2f block, we can calculate the exact cost and parameters. The cost of one C3k2 block is : 
+$$\begin{aligned}
+   P_{C3k2} & = P_{cv1}+P_{cv2} +n.P_{bottleneck} \\  
+   &= P_{conv}(512 \xrightarrow{} 512,  1)+ P_{conv}((2+1)256 \xrightarrow{} 512,  1)\\&+1.(P_{conv}(256 \xrightarrow{} 256,  2)+P_{conv}(256 \xrightarrow{} 256,  2)) \\
+   &=512.512.1+512+768.512.1+512+1(256.256.4.+256+256.256.4+256) \\
+   &= 1,181,184 \dots (xxxvi)\\
+   C_{C3k2} &= C_{cv1} + C_{cv2} +n.(C_{conv}(c \xrightarrow{} c,K,H,W)+C_{conv}(c \xrightarrow{} c,K,H,W)) \\
+   &=C_{conv}(c1 \xrightarrow{} 2c,1,H,W)+C_{conv}((2+n)c \xrightarrow{} C_{out},1,H,W)\\&+n.(C_{conv}(c \xrightarrow{} c,K,H,W)+C_{conv}(c \xrightarrow{} c,K,H,W)) \\
+   &= 2.32.32.512.512.1+2.32.32.768.512.1+1(2.32.32.256.256.2+2.32.32.256.256.2) \\
+   &=2,415,919,104 \dots (xxxvii)\\
+\end{aligned}
+$$
+And the calculations for each A2C2f block is:
+$$\begin{aligned}
+     P_{A2C2f} &= P_{cv1}^{A2}+P_{cv2}^{A2} + n.2.P_{ABlock} \\
+     &=P_{conv}(c1 \xrightarrow{} c,  1)+P_{conv}((1+n)c \xrightarrow{} C_{out},  1)\\&+n.2.(3.P_{conv}(c \xrightarrow{} r,1)+P_{conv}(r \xrightarrow{} c,1)+2r^2m+rm+r) \\
+     &=512.256.1+256 +512.512.1+512+2(3.(256.8.1+8)+(8.256+256)+2.64.2+8.2+8) \\
+     &=411,488 \dots (xxxviii)
+  \\  C_{A2C2f}  &=  C_{cv1}^{A2}+ C_{cv2}^{A2} +n.2.C_{ABlock} \\
+  &= C_{conv}(c1 \xrightarrow{} c,1,H,W)+C_{conv}((1+n)c \xrightarrow{} C_{out},1,H,W)\\&+n.2(8HWcr+4HWRr+4r^2mHW) \\
+  &= 2.32.32.512.256.1+2.32.32.512.512.1+1.2.(8.32.32.256.8+4.32.32.1.8+4.64.2.32.32) \\
+  &= 839,974,912 \dots (xxxix)
+\end{aligned}
+$$
+So for the standard YOLOv11 with 4 C3k2 blocks the total number of parameters are $1,181,184 \times 4=4,724,736$, and required FLOPs are $2,415,919,104 \times 4=9,663,676,416$. In our modified version the number of parameters are $411,488 \times2+1,181,184 \times 2=3,185,344$, and the cost is $839,974,912 \times 2+2,415,919,104 \times 2=6,511,788,032$. The updated YOLO is almost 67.4\% smaller than the baseline YOLOv11 in both computational cost and number of parameters.
+\begin{table}[h!]
+\centering
+
+\begin{tabular}{|c|c|c|r|r|c|r|r|c|}
+\hline
+$C_{out}$ & $H \times W$ &
+\multicolumn{1}{c|}{Params (4$\times$C3k2)} &
+\multicolumn{1}{c|}{Params (2C3k2+2A2C2f)} &
+Ratio \\ \hline
+
+64   & $320 \times 320$ & 74,496      & 50,408      & 0.677 \\ \hline
+128  & $160 \times 160$ & 296,448     & 200,176     & 0.675  \\ \hline
+256  & $80 \times 80$   & 1,182,720   & 797,792     & 0.675 \\ \hline
+512  & $40 \times 40$   & 4,724,736   & 3,185,344   & 0.674  \\ \hline
+1024 & $20 \times 20$   & 18,886,656  & 12,729,728  & 0.674\\ \hline
+
+\end{tabular}
+\caption{Comparison of trainable parameters for a stage with 4$\times$C3k2 blocks (baseline) and a hybrid design with 2$\times$C3k2 + 2$\times$A2C2f blocks, evaluated at different standard feature-map resolutions. Here $C_{in}=C_{out}$, expansion $e=0.5$, and A2C2f uses $r=c/32$, $m=2$, and area $R=1$.}
+\label{table:4c3k2_vs_2c3k2_2a2c2f}
+\end{table}
+The standard YOLOv11 has 3 detection heads, which we have increased to 4, for better detection of small objects. Each detection head operates on a feature map based on a stride of $s \times s$. So, one feature cell covers $s \times s$ pixels in the input image, it means one pixel in the feature map represents an area of $s \times s $ in the input image. In standard YOLOv11 the 3 detection heads have the strides with $s$ value of 8, 16 and 32 respectively. For a model to confirm the localization of an object, it requires at least 2 adjacent cells to be activated. Thus we can calculate the smallest size of object that can be detected with 3-heads is between $1\times 8$ pixels and $2\times 8$ pixels. So, $d_{min}^{3-head} \approx 8-16\ \text{pixels}$. But in aerial datasets the objects are often very small and their sizes are typically between 5-10 pixels, thus the standard 3-headed detectors are often not enough. So we have introduced a new head with stride size 4, that brings down the minimum detectable size approximately between 4 and 8 pixels. So due to the 4 detection heads the modified architecture performs well in detecting very small objects. Though introducing a new head increases the parameter count and computational cost, but due to the reductions done in the backbone, the modified model still maintains less parameter count than the original version, and the cost remains almost similar.  
+% Describe architectural changes or optimization for small objects.
+\subsection{Dataset and Preprocessing}
+% Mention dataset used, preprocessing steps, and augmentations.
+We have selected the "VisDrone" dataset to train our detection model. It is specifically designed for visual analysis tasks in aerial images and videos. It is one of the most challenging dataset due to varied altitude, small objects, dense scenes, occlusion and dynamic illumination. It has a total of 10,209 images, which are split into 6,471 training, 548 validation and 3,190 test images. There are 10 categories of objects annotated in the images, these are - pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor. The labels of a object in an image is provided as following format:  $$<x>, <y>, <width>, <height>, <score>, <category\_id>, <truncation>, <occlusion>
+$$
+But, the accepted format for YOLO is : $$<class\_id> <x\_center> <y\_center> <width> <height>
+$$
+Also in original VisDrone label, the $<x>, <y>, <width>, <height> $values are pixel values without normalization, but YOLO expects $<x\_center>, <y\_center>, <height>, <width>  $ in a normalized form. So the labels are converted into YOLO format using the following formulas: 
+$$\begin{aligned} x\_center &= \frac{x+\frac{width}{2}}{width_{image}} \\
+y\_center &=\frac{y+\frac{height}{2}}{height_{image}} \\
+w_{norm} &= \frac{width}{width_{image}} \\
+h_{norm} &= \frac{height}{height_{image}}
+\end{aligned}$$
+\subsection{Training and Evaluation}
+% Summarize training settings, optimizer, learning rate, and results.
+We trained the custom YOLO model on the VisDrone dataset with two Nvidia RTX 8000 GPUs for 300 epochs and early stopping. The training was performed with mixed precision and multi-scale augmentations. The scale of images are varied between 512 pixels and 960 pixels while training, to increase robustness to scale variation and improve average precision across different object sizes. We have used AdamW optimizer with weight decay and cosine annealing of learning rate. For data augmentation hue, saturation and value jitter are used to induce colour variation. The primary metrics that are monitored and used to validate the model performance are mAP50, mAP50:95, precision, recall and PR curve. 
+
+\begin{table}[h!]
+\centering
+
+\label{tab:model_comparison}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Model} &
+\textbf{Precision} &
+\textbf{Recall} &
+\textbf{mAP@50} &
+\textbf{mAP@50:95} &
+\textbf{GFLOPS} &
+\textbf{Parameters} \\ \hline
+
+Yolov11-m  & 0.6033 & 0.5096 & 0.5347 & 0.3401 & 65.3  & 17,240,504 \\ \hline
+Yolov11-l  & 0.6354 & 0.5321 & 0.5589 & 0.3576 & 89.9  & 23,991,016 \\ \hline
+Yolov11-x  & 0.6130 & 0.5154 & 0.5433 & 0.3502 & 194.5 & 56,838,574 \\ \hline
+
+\end{tabular}
+\caption{Performance comparison of modified YOLOv11 models}
+\end{table}
+
+
+\section{Spatial \& Temporal Relationship Computation}
+%-----------------------------------------------
+Spatial and temporal relationships bridge the gap between low level visual perception and high level semantic understanding. These are the backbone to high-level reasoning tasks like object interaction analysis, motion prediction and activity recognition. We have extracted the distance and angle between the objects and used these to extract qualitative relations like relative position and proximity between objects, as spatial relations. In temporal relationships we have considered the velocity of the objects and their trajectory through out the length of videos. 
+% Explain how spatial relationships between detected objects are computed.
+% Include 8-way directional relations, pixel distance, and angular relations.
+%-----------------------------------------------
+
+\subsection{Distance, Angle and Positional Relations}
+% Define the method for computing left, right, above, below, etc.
+For each of the detected object pairs we have calculated the euclidean distance between their centers. The distances are measured in pixels; thus, they can be converted into real distance metrics if we have information about camera parameters and the altitude of the drone/UAV. We have also measured the relative angle between each pair of objects.  \\
+Based on the relative angle between each object pair, we have introduced a eight-way directional relationship formulation.Let's assume P1(x1,y1) and P2(x2,y2) are the centers of two objects then the angle calculation can be formulated as below: 
+$$\begin{aligned}
+  dx &= x2 - x1 \\
+  dy &= y2 - y1 \\
+  \theta &= (\frac{180}{\pi}\,\arctan2(-dy,\; dx) + 360\degree) \mod 360\degree\\
+  \text{where,} \\
+  \arctan2(y, x) &=
+\begin{cases}
+\tan^-1\left(\frac{y}{x}\right), & x > 0, \\[6pt]
+\tan^-1\left(\frac{y}{x}\right) + \pi, & x < 0 \text{ and } y \ge 0, \\[6pt]
+\tan^-1\left(\frac{y}{x}\right) - \pi, & x < 0 \text{ and } y < 0, \\[6pt]
+\frac{\pi}{2}, & x = 0 \text{ and } y > 0, \\[6pt]
+-\frac{\pi}{2}, & x = 0 \text{ and } y < 0, \\[6pt]
+\text{undefined}, & x = 0 \text{ and } y = 0.
+\end{cases}
+\end{aligned}
+$$
+In most images the $y$ axis is inverted, compared to the standard cartesian plane, so to fix this we have used $-dy$ in the formula. Now, using the angle we can define the spatial relationships between objects. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{c|c}
+\hline
+\textbf{Angle Range (degrees)} & \textbf{Direction Label} \\ \hline
+$337.5^\circ \le \theta < 360^\circ$ or $0^\circ \le \theta < 22.5^\circ$ & Right \\ \hline
+$22.5^\circ \le \theta < 67.5^\circ$ & Upper-Right \\ \hline
+$67.5^\circ \le \theta < 112.5^\circ$ & Up \\ \hline
+$112.5^\circ \le \theta < 157.5^\circ$ & Upper-Left \\ \hline
+$157.5^\circ \le \theta < 202.5^\circ$ & Left \\ \hline
+$202.5^\circ \le \theta < 247.5^\circ$ & Lower-Left \\ \hline
+$247.5^\circ \le \theta < 292.5^\circ$ & Down \\ \hline
+$292.5^\circ \le \theta < 337.5^\circ$ & Lower-Right \\ \hline
+\end{tabular}
+\caption{Mapping of angle ranges to semantic movement directions.}
+\label{tab:direction-map}
+\end{table}
+
+\subsection{Temporal Relations For Video}
+In case of videos, spatial relations change over time. Thus it is important to capture the temporal relations. First we have used a standard tracker, BoT-SORT over the detected objects. For each object we have stored, its entry time, exit time, average velocity, trajectory and if it is stationary or not. Based on the trajectory we have determined the spatial relationships like direction of movement and relative position of objects. Also from this information, we can obtain details such as changes in direction and changes in velocity, etc.
+\section{Scene Graph \& Description Generation}
+%-----------------------------------------------
+% Explain how objects and relations form a scene graph.
+% Include node/edge definitions, structure, and example schema.
+%-----------------------------------------------
+Once we have the spatial and temporal features extracted from the images and videos, we use them to create scene graphs for further processing. We have taken different approaches to generate image specific and video specific scene graphs. For images, we have used the detected objects as the node of the graph and its spatial information like, distance and angle between objects, positional information etc as the edge between nodes. And for videos instead of objects, we used frames at a specific interval as nodes, and then for each of those frames we created separate scene graphs. In these graphs we store information like entry, exit time objects, avg speed of objects, trajectory etc. \\
+In the final stage we stored the scene graphs as JSON files, thus they can be easily used as input to LLMs for generating description in natural language. The JSON for images contains three major components - i. detected object attributes, ii. distance and angles, iii. semantic relationships obtained from the scene graph. 
+%\begin{figure}[h!]
+ %   \centering
+  %  \includesvg[width=0.75\linewidth]{Figures/scenegraph}
+   % \caption{Ontology / Knowledge Graph representation of the proposed scene understanding framework.}
+    %\label{fig:scene-ontology}
+%\end{figure}
+And for videos, we stored detected objects, their class and id, frame-wise trajectory, entry and exit time stamp, duration of visibility, average velocity and direction. And for each video, we have also stored the metadata in the JSON file. 
+%\begin{figure}[h!]
+ % \centering
+  %\includesvg[width=0.95\linewidth]{Figures/videograph}
+  %\caption{Ontology representation of the compact video summary JSON structure.}
+  %\label{fig:video-summary-json}
+%\end{figure}
+We have directly feed the JSON files into Mistral-instruct:7B to generate detailed scene descriptions in natural language.
+%\subsection{Graph Construction}
+% Explain how nodes and edges are created from detected objects.
+
+%\subsection{Description Generation}
+% Mention JSON or TOON format and structure.
+
+
+%\section{Temporal Scene Modeling for Videos}
+%-----------------------------------------------
+% Describe video-specific processing (tracking, motion estimation, etc.)
+%-----------------------------------------------
+
+%\subsection{Object Tracking}
+% Describe tracking method used (e.g., ByteTrack).
+
+%\subsection{Temporal Feature Extraction}
+% Explain trajectory, entry/exit frames, speed, and direction.
+
+%\subsection{Video Scene Representation}
+% Example schema for temporal scene representation.
+
+%\subsection{Scope for Future Improvements}
+% Placeholder for Camera Motion Compensation, ReID, TOON format integration.
+
+
+%\section{Semantic Scene Description via LLM}
+%-----------------------------------------------
+% Describe how structured data is converted to textual descriptions.
+%-----------------------------------------------
+
+%\subsection{Input Preparation}
+% Describe conversion from JSON/TOON to LLM prompt.
+
+%\subsection{Prompt Engineering}
+% Describe design of LLM prompt templates and generation settings.
+
+%\subsection{Output Generation}
+% Explain post-processing or evaluation of generated scene descriptions.
+
+
+%\section{Summary}
+%-----------------------------------------------
+% Summarize the entire methodology pipeline.
+% Mention modularity and scope for enhancement.
+%------------------------------
+
+
